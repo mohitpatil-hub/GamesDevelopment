@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hangman — HTML + CSS + JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="application" aria-labelledby="title">
+      <div class="left">
+        <div class="stage" aria-hidden="true">
+          <!-- Hangman SVG: parts have data-step attribute (1..6) -->
+          <svg viewBox="0 0 200 260" id="hangman-svg">
+            <!-- base & pole -->
+            <line x1="10" y1="250" x2="190" y2="250" class="gallows" stroke-width="5" stroke-linecap="round" />
+            <line x1="50" y1="250" x2="50" y2="20" class="gallows" stroke-width="6" stroke-linecap="round" />
+            <line x1="50" y1="20" x2="140" y2="20" class="gallows" stroke-width="6" stroke-linecap="round" />
+            <line x1="140" y1="20" x2="140" y2="50" class="gallows" stroke-width="4" stroke-linecap="round" />
+
+            <!-- hangman parts (steps 1..6) -->
+            <circle cx="140" cy="70" r="18" fill="none" stroke-width="3.5" class="hm-part" data-step="1" />
+            <line x1="140" y1="88" x2="140" y2="140" stroke-width="3.5" stroke-linecap="round" class="hm-part" data-step="2" />
+            <line x1="140" y1="100" x2="118" y2="120" stroke-width="3.5" stroke-linecap="round" class="hm-part" data-step="3" />
+            <line x1="140" y1="100" x2="162" y2="120" stroke-width="3.5" stroke-linecap="round" class="hm-part" data-step="4" />
+            <line x1="140" y1="140" x2="120" y2="178" stroke-width="3.5" stroke-linecap="round" class="hm-part" data-step="5" />
+            <line x1="140" y1="140" x2="160" y2="178" stroke-width="3.5" stroke-linecap="round" class="hm-part" data-step="6" />
+          </svg>
+        </div>
+
+        <div class="info-stack">
+          <div class="stats">
+            <div class="pill">Lives: <strong id="lives">6</strong></div>
+            <div class="pill">Guesses: <strong id="guesses">0</strong></div>
+            <div class="pill">Word length: <strong id="word-length">0</strong></div>
+          </div>
+
+          <div class="message" id="message">
+            Press any letter to start guessing. Use the on-screen keyboard or your physical keyboard.
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="header">
+          <h1 id="title">Hangman</h1>
+          <div class="small">Made by Mohit Patil</div>
+        </div>
+
+        <div class="word" id="word"></div>
+
+        <div class="keyboard" id="keyboard" aria-hidden="false"></div>
+
+        <div class="footer">
+          <div class="actions">
+            <button class="btn" id="restart">Restart</button>
+            <button class="btn secondary" id="hint">Hint (reveal 1)</button>
+          </div>
+          <div class="small">Wrong guesses will draw the hangman. You have 6 lives.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
